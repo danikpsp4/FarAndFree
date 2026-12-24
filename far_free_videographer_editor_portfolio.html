@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-black text-white">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAR &amp; FREE — Videographer &amp; Video Editor | Daniels Klaperis</title>
+  <meta name="description" content="F&F isn't about just traveling stories, it's about quality and satisfied clients. Portfolio of Daniels Klaperis — Videographer & Editor." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            darkbg: '#000000',
+            surface: '#0a0a0a',
+            borderline: '#222222',
+            muted: '#999999',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Preloader Animation */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+      will-change: transform, opacity;
+    }
+
+    #preloader.preloader-done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #preloader-text {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: preloaderTextIn 0.6s ease forwards;
+    }
+
+    @keyframes preloaderTextIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hide scrollbar for Works horizontal carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Work Card Image Zoom */
+    .work-card img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Smooth FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.active .faq-content {
+      opacity: 1;
+    }
+    .faq-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Modal Backdrop */
+    #lightbox-modal {
+      transition: opacity 0.25s ease;
+    }
+    #lightbox-modal.hidden {
+      display: none;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="bg-black text-white selection:bg-white selection:text-black">
+
+  <!-- =========================================================
+       PRELOADER
+       Full-screen black overlay with "FAR & FREE" that slides up
+       and fades out after ~1.2s
+  ========================================================== -->
+  <div id="preloader" aria-hidden="true">
+    <span id="preloader-text" class="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight uppercase text-white">
+      FAR &amp; FREE
+    </span>
+  </div>
+
+  <!-- =========================================================
+       HEADER / NAVBAR
+  ========================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 md:px-10 py-5 flex items-center justify-between bg-gradient-to-b from-black/75 via-black/30 to-transparent pointer-events-auto">
+    <a href="#home" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">
+      HOME
+    </a>
+    <nav class="flex items-center gap-5 sm:gap-7">
+      <a href="#work" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">
+        WORK
+      </a>
+      <a href="#about" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">
+        ABOUT
+      </a>
+      <a href="#contact" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">
+        CONTACT
+      </a>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION (100vh)
+       To use your own hero image: save it as images/hero.jpg
+       and replace the src URL below with "images/hero.jpg"
+  ========================================================== -->
+  <section id="home" class="relative w-full h-screen min-h-[600px] flex flex-col justify-between overflow-hidden">
+    <!-- Background Image -->
+    <img
+      src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=2000&q=80"
+      onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/111111/333333?text=FAR+%26+FREE';"
+      alt="FAR & FREE moody street travel background"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+    />
+
+    <!-- Top & Bottom Dark Gradient Overlays -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/90 pointer-events-none"></div>
+
+    <!-- Top spacer for header -->
+    <div class="relative z-10 h-16"></div>
+
+    <!-- Center Headline & Subtitle -->
+    <div class="relative z-10 px-5 text-center max-w-3xl mx-auto">
+      <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-[78px] font-bold tracking-[-0.03em] leading-none uppercase text-white">
+        FAR &amp; FREE
+      </h1>
+      <p class="mt-3 sm:mt-4 text-xs sm:text-sm md:text-[15px] text-white/85 font-normal leading-relaxed max-w-md mx-auto">
+        F&amp;F isn't about just traveling stories,<br class="hidden sm:inline" />
+        it's about quality and satisfied clients.
+      </p>
+    </div>
+
+    <!-- Bottom 4-Column Metadata Bar -->
+    <div class="relative z-10 w-full px-5 sm:px-8 md:px-10 pb-5 sm:pb-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-[10px] sm:text-[11px] font-semibold tracking-[0.04em] uppercase text-white/90">
+      <div class="text-left">VIDEOGRAPHER, EDITOR</div>
+      <div class="text-right md:text-center">DA NANG, VIETNAM</div>
+      <div id="live-clock" class="text-left md:text-center tabular-nums">--:--:-- --</div>
+      <div class="text-right">100% JOB SUCCESS</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ABOUT SECTION
+  ========================================================== -->
+  <section id="about" class="bg-black px-5 sm:px-8 md:px-10 pt-20 sm:pt-28 pb-16 sm:pb-24">
+    <div class="max-w-[1440px] mx-auto">
+      <!-- Intro Statement (centered, ~15% smaller) -->
+      <div class="max-w-[820px] mx-auto text-center reveal">
+        <p class="text-[clamp(1.3rem,2.2vw,2.1rem)] font-normal leading-[1.3] tracking-[-0.02em] text-white">
+          I’m Daniels Klaperis, founder of F&amp;F. Over the past few years, I’ve traveled the world documenting my journeys and producing video content for clients worldwide. That experience gave me a diverse visual perspective and an instinct for what resonates across different cultures and industries.
+        </p>
+      </div>
+
+      <!-- 4-Column Stats Row (uniform size, evenly spaced, centered) -->
+      <div class="mt-20 sm:mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 items-start justify-items-center text-center reveal">
+        <div>
+          <div class="text-[clamp(1.5rem,2.3vw,2.2rem)] font-bold leading-tight tracking-[-0.02em] text-white whitespace-nowrap">16:9 &amp; 9:16</div>
+          <div class="mt-1.5 text-xs sm:text-[13px] font-normal text-muted">YouTube &amp; Short-Form</div>
+        </div>
+        <div>
+          <div class="text-[clamp(1.5rem,2.3vw,2.2rem)] font-bold leading-tight tracking-[-0.02em] text-white whitespace-nowrap">24–72H</div>
+          <div class="mt-1.5 text-xs sm:text-[13px] font-normal text-muted">Avg. First Cut Delivery</div>
+        </div>
+        <div>
+          <div class="text-[clamp(1.5rem,2.3vw,2.2rem)] font-bold leading-tight tracking-[-0.02em] text-white whitespace-nowrap">GLOBAL</div>
+          <div class="mt-1.5 text-xs sm:text-[13px] font-normal text-muted">Remote &amp; On-Location</div>
+        </div>
+        <div>
+          <div class="text-[clamp(1.5rem,2.3vw,2.2rem)] font-bold leading-tight tracking-[-0.02em] text-white whitespace-nowrap">100%</div>
+          <div class="mt-1.5 text-xs sm:text-[13px] font-normal text-muted">Job Success</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WORKS SECTION
+       Horizontal peek-carousel of landscape video project cards
+  ========================================================== -->
+  <section id="work" class="bg-black py-16 sm:py-24 overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-10">
+      <!-- Header Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12 reveal">
+        <div>
+          <h2 class="text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[-0.02em] uppercase text-white leading-none">
+            WORKS
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted">
+            Here are some of my best projects I'm proud to share
+          </p>
+        </div>
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center bg-white text-black text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors w-fit"
+        >
+          WORK WITH ME
+        </a>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable / Peek Carousel -->
+    <div class="pl-5 sm:pl-8 md:pl-10 overflow-x-auto no-scrollbar reveal">
+      <div class="flex gap-4 sm:gap-5 pr-5 sm:pr-8 md:pr-10 w-max">
+
+        <!-- Project 1 -->
+        <button
+          type="button"
+          onclick="openProjectModal('ASTRAL ORA', '2026', 'Travel Storytelling &amp; Color Grading', '')"
+          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=ASTRAL+ORA';"
+            alt="ASTRAL ORA project thumbnail"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
+            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">ASTRAL ORA</div>
+          </div>
+          <!-- Subtle play indicator on hover -->
+          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </button>
+
+        <!-- Project 2 -->
+        <button
+          type="button"
+          onclick="openProjectModal('BLAZE MOTORS', '2026', 'Dynamic Commercial Edit &amp; Sound Design', '')"
+          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=BLAZE+MOTORS';"
+            alt="BLAZE MOTORS project thumbnail"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
+            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">BLAZE MOTORS</div>
+          </div>
+          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </button>
+
+        <!-- Project 3 -->
+        <button
+          type="button"
+          onclick="openProjectModal('COVE WEAR', '2024', 'Brand Campaign &amp; Retouching', '')"
+          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=COVE+WEAR';"
+            alt="COVE WEAR project thumbnail"
+            class="w-full h-full object-cover object-top"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2024</div>
+            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">COVE WEAR</div>
+          </div>
+          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </button>
+
+        <!-- Project 4 (Peeking card on right edge) -->
+        <button
+          type="button"
+          onclick="openProjectModal('OUR JOURNEY', '2025', 'Documentary Short Film', '')"
+          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=OUR+JOURNEY';"
+            alt="OUR JOURNEY project thumbnail"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2025</div>
+            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">OUR JOURNEY</div>
+          </div>
+          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MY SERVICES SECTION
+  ========================================================== -->
+  <section id="services" class="bg-black px-5 sm:px-8 md:px-10 py-16 sm:py-24">
+    <div class="max-w-[1440px] mx-auto">
+      <!-- Header Row -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 sm:mb-16 reveal">
+        <div>
+          <h2 class="text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[-0.02em] uppercase text-white leading-none">
+            MY SERVICES
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted">
+            Here is some of my services
+          </p>
+        </div>
+        <a
+          href="#contact"
+          class="inline-flex items-center justify-center bg-white text-black text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors w-fit"
+        >
+          WORK WITH ME
+        </a>
+      </div>
+
+      <!-- Service Rows -->
+      <div class="divide-y divide-borderline border-b border-borderline">
+
+        <!-- Row 1: Filming -->
+        <div class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 reveal">
+          <div class="md:col-span-5">
+            <h3 class="text-base sm:text-lg font-bold tracking-[-0.01em] uppercase text-white">
+              1. FILMING
+            </h3>
+          </div>
+          <div class="md:col-span-4 grid grid-cols-2 gap-x-6 gap-y-5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.02em] text-white content-start">
+            <div>VLOGS AND SHORT FILMS</div>
+            <div>EVENTS</div>
+            <div>COMMERCIALS</div>
+            <div>REAL ESTATE</div>
+          </div>
+          <div class="md:col-span-3 text-xs sm:text-[13px] leading-relaxed text-muted">
+            I'm open to working on projects anywhere in the world - these are the ones I'm most excited about.
+          </div>
+        </div>
+
+        <!-- Row 2: Editing -->
+        <div class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 reveal">
+          <div class="md:col-span-5">
+            <h3 class="text-base sm:text-lg font-bold tracking-[-0.01em] uppercase text-white">
+              2. EDITING
+            </h3>
+          </div>
+          <div class="md:col-span-4 grid grid-cols-2 gap-x-6 gap-y-5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.02em] text-white content-start">
+            <div>EDITING FROM SCRATCH</div>
+            <div>2D ANIMATION</div>
+            <div>COLOR GRADING</div>
+            <div>FOOTAGE FIXING</div>
+          </div>
+          <div class="md:col-span-3 text-xs sm:text-[13px] leading-relaxed text-muted">
+            I started by editing simple videos of summer parties with friends. I made every mistake possible, tried every tool and piece of software I could find - and now I can handle pretty much anything in post.
+          </div>
+        </div>
+
+        <!-- Row 3: Design -->
+        <div class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 reveal">
+          <div class="md:col-span-5">
+            <h3 class="text-base sm:text-lg font-bold tracking-[-0.01em] uppercase text-white">
+              3. DESIGN
+            </h3>
+          </div>
+          <div class="md:col-span-4 grid grid-cols-2 gap-x-6 gap-y-5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.02em] text-white content-start">
+            <div>THUMBNAILS</div>
+            <div>SOCIAL MEDIA GRAPHICS</div>
+            <div>POSTERS</div>
+          </div>
+          <div class="md:col-span-3 text-xs sm:text-[13px] leading-relaxed text-muted">
+            People scroll past great content if the visuals don't grab them. I fix that by boosting your CTR and making your page stand out.
+          </div>
+        </div>
+
+        <!-- Row 4: Photography & Retouching -->
+        <div class="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 reveal">
+          <div class="md:col-span-5">
+            <h3 class="text-base sm:text-lg font-bold tracking-[-0.01em] uppercase text-white">
+              4. PHOTOGRAPHY &amp; RETOUCHING
+            </h3>
+          </div>
+          <div class="md:col-span-4 grid grid-cols-2 gap-x-6 gap-y-5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.02em] text-white content-start">
+            <div>COMMERCIAL &amp; BRAND</div>
+            <div>STREET PHOTOGRAPHY</div>
+            <div>REAL ESTATE</div>
+            <div>TRAVEL &amp; LIFESTYLE</div>
+          </div>
+          <div class="md:col-span-3 text-xs sm:text-[13px] leading-relaxed text-muted">
+            Great moments deserve better than a quick phone snap. I shoot and retouch photos that make your brand, space, or story look real - and even better.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       REVIEWS SECTION (Built specifically for 6 Upwork screenshots)
+       To swap with your real Upwork review screenshots:
+       save them as images/review-1.png through images/review-6.png
+       and update the <img> src attributes if needed.
+  ========================================================== -->
+  <section id="reviews" class="bg-black px-5 sm:px-8 md:px-10 py-16 sm:py-24">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="mb-12 sm:mb-14 reveal">
+        <h2 class="text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[-0.02em] uppercase text-white leading-none">
+          REVIEWS
+        </h2>
+        <p class="mt-2.5 text-xs sm:text-sm text-muted max-w-xs">
+          These are what my clients have to say about their experience working with me
+        </p>
+      </div>
+
+      <!-- 3-Column x 2-Row Upwork Review Screenshot Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 reveal">
+
+        <!-- Review Screenshot Slot 1 -->
+        <button
+          type="button"
+          onclick="openImageModal('images/review-1.png', 'Upwork Client Review 1')"
+          class="group relative border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer"
+        >
+          <img
+            src="images/review-1.png"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=Upwork+Review+1+(images/review-1.png)';"
+            alt="Upwork Client Review Screenshot 1"
+            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          />
+        </button>
+
+        <!-- Review Screenshot Slot 2 -->
+        <button
+          type="button"
+          onclick="openImageModal('images/review-2.png', 'Upwork Client Review 2')"
+          class="group relative border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer"
+        >
+          <img
+            src="images/review-2.png"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=Upwork+Review+2+(images/review-2.png)';"
+            alt="Upwork Client Review Screenshot 2"
+            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          />
+        </button>
+
+        <!-- Review Screenshot Slot 3 -->
+        <button
+          type="button"
+          onclick="openImageModal('images/review-3.png', 'Upwork Client Review 3')"
+          class="group relative border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer"
+        >
+          <img
+            src="images/review-3.png"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=Upwork+Review+3+(images/review-3.png)';"
+            alt="Upwork Client Review Screenshot 3"
+            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          />
+        </button>
+
+        <!-- Review Screenshot Slot 4 -->
+        <button
+          type="button"
+          onclick="openImageModal('images/review-4.png', 'Upwork Client Review 4')"
+          class="group relative border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer"
+        >
+          <img
+            src="images/review-4.png"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=Upwork+Review+4+(images/review-4.png)';"
+            alt="Upwork Client Review Screenshot 4"
+            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          />
+        </button>
+
+        <!-- Review Screenshot Slot 5 -->
+        <button
+          type="button"
+          onclick="openImageModal('images/review-5.png', 'Upwork Client Review 5')"
+          class="group relative border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer"
+        >
+          <img
+            src="images/review-5.png"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=Upwork+Review+5+(images/review-5.png)';"
+            alt="Upwork Client Review Screenshot 5"
+            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          />
+        </button>
+
+        <!-- Review Screenshot Slot 6 -->
+        <button
+          type="button"
+          onclick="openImageModal('images/review-6.png', 'Upwork Client Review 6')"
+          class="group relative border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer"
+        >
+          <img
+            src="images/review-6.png"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=Upwork+Review+6+(images/review-6.png)';"
+            alt="Upwork Client Review Screenshot 6"
+            class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          />
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FAQ'S SECTION
+  ========================================================== -->
+  <section id="faq" class="bg-black px-5 sm:px-8 md:px-10 py-16 sm:py-24">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+
+      <!-- Left Column -->
+      <div class="lg:col-span-5">
+        <p class="text-xs sm:text-sm text-muted max-w-xs leading-relaxed">
+          Answers to some of the most asked questions about F&amp;F and my services
+        </p>
+        <h2 class="mt-3 text-3xl sm:text-4xl md:text-[42px] font-bold tracking-[-0.02em] uppercase text-white leading-none">
+          FAQ'S
+        </h2>
+      </div>
+
+      <!-- Right Column: Interactive Accordion -->
+      <div class="lg:col-span-7 divide-y divide-borderline border-t border-b border-borderline">
+
+        <!-- FAQ Item 1 -->
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-[15px] font-semibold text-white hover:text-white/80 transition-colors cursor-pointer"
+            aria-expanded="false"
+          >
+            <span>What does your process look like?</span>
+            <svg class="faq-icon w-4 h-4 text-white/70 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
+              We start with a quick brief to align on your goals, style, and references. From there, I handle shooting or receive your footage, deliver the first cut within 24–72 hours for edits, refine based on your feedback, and export final files ready for publishing.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-[15px] font-semibold text-white hover:text-white/80 transition-colors cursor-pointer"
+            aria-expanded="false"
+          >
+            <span>What if I need to film in specific country/city?</span>
+            <svg class="faq-icon w-4 h-4 text-white/70 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
+              I'm currently based in Da Nang, Vietnam, and regularly travel across Asia and Europe. If your shoot is in another city or country, reach out with dates and location—we can either coordinate travel or handle the post-production remotely.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-[15px] font-semibold text-white hover:text-white/80 transition-colors cursor-pointer"
+            aria-expanded="false"
+          >
+            <span>Where can I see more of your short-form work?</span>
+            <svg class="faq-icon w-4 h-4 text-white/70 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
+              Most of my latest reels, shorts, and quick cuts are shared on my Instagram and YouTube channels. If you want examples tailored to your specific niche (travel, cafes, real estate, or sports), send me a message and I'll share a curated link.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-[15px] font-semibold text-white hover:text-white/80 transition-colors cursor-pointer"
+            aria-expanded="false"
+          >
+            <span>How long does a typical project take?</span>
+            <svg class="faq-icon w-4 h-4 text-white/70 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
+              Short-form edits (Reels/Shorts/TikToks) usually take 24–48 hours for the first cut. Long-form YouTube videos or commercial projects typically take 3–7 days depending on footage length and complexity.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-[15px] font-semibold text-white hover:text-white/80 transition-colors cursor-pointer"
+            aria-expanded="false"
+          >
+            <span>Can I request revisions during the project?</span>
+            <svg class="faq-icon w-4 h-4 text-white/70 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
+              Yes, every project includes revision rounds so we can fine-tune pacing, music, color, or graphics until the final video feels exactly right for your audience.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 6 -->
+        <div class="faq-item">
+          <button
+            type="button"
+            class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-[15px] font-semibold text-white hover:text-white/80 transition-colors cursor-pointer"
+            aria-expanded="false"
+          >
+            <span>What if I'm not sure which service I need?</span>
+            <svg class="faq-icon w-4 h-4 text-white/70 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
+              No worries—just tell me what you're trying to achieve (more views, better brand visuals, or a launch video) and share any raw material or references you have. I'll recommend the simplest, most effective setup for your budget.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MINIMAL CONTACT / FOOTER
+  ========================================================== -->
+  <footer id="contact" class="bg-black border-t border-borderline px-5 sm:px-8 md:px-10 py-14 sm:py-20">
+    <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-10 reveal">
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+          GET IN TOUCH
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] uppercase text-white leading-none">
+          LET'S WORK TOGETHER
+        </h2>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="mailto:hello@farandfree.com"
+            class="inline-flex items-center justify-center bg-white text-black text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors"
+          >
+            EMAIL ME
+          </a>
+          <a
+            href="https://www.upwork.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
+          >
+            UPWORK
+          </a>
+          <a
+            href="https://www.instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
+          >
+            INSTAGRAM
+          </a>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-muted uppercase tracking-[0.04em] md:text-right">
+        <div>&copy; 2026 FAR &amp; FREE — DANIELS KLAPERIS</div>
+        <div class="mt-1">DA NANG, VIETNAM</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL (for Video Projects & Review Screenshots)
+  ========================================================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <button
+      type="button"
+      onclick="closeModal()"
+      aria-label="Close modal"
+      class="absolute top-5 right-5 sm:top-7 sm:right-7 text-white/70 hover:text-white transition-colors p-2 cursor-pointer"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div id="modal-body" class="w-full max-w-4xl bg-surface border border-borderline rounded-lg overflow-hidden shadow-2xl">
+      <!-- Content injected dynamically by JS -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // 1. Preloader: fade out and slide upward after ~1.2s
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.classList.add('preloader-done');
+      }, 1200);
+    });
+
+    // 2. Live real-time clock in Da Nang, Vietnam (Asia/Ho_Chi_Minh)
+    function updateVietnamClock() {
+      const clockEl = document.getElementById('live-clock');
+      if (!clockEl) return;
+      try {
+        const now = new Date();
+        const formatter = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        });
+        clockEl.textContent = formatter.format(now);
+      } catch (err) {
+        clockEl.textContent = new Date().toLocaleTimeString();
+      }
+    }
+    updateVietnamClock();
+    setInterval(updateVietnamClock, 1000);
+
+    // 3. Scroll-reveal fade-in-up animations using IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 4. Interactive FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const trigger = item.querySelector('.faq-trigger');
+      const content = item.querySelector('.faq-content');
+
+      trigger.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        // Close other items
+        faqItems.forEach(other => {
+          if (other !== item) {
+            other.classList.remove('active');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-content').style.maxHeight = null;
+          }
+        });
+
+        // Toggle current item
+        if (!isActive) {
+          item.classList.add('active');
+          trigger.setAttribute('aria-expanded', 'true');
+          content.style.maxHeight = content.scrollHeight + 'px';
+        } else {
+          item.classList.remove('active');
+          trigger.setAttribute('aria-expanded', 'false');
+          content.style.maxHeight = null;
+        }
+      });
+    });
+
+    // 5. Lightbox Modal for Projects & Upwork Review Screenshots
+    const modal = document.getElementById('lightbox-modal');
+    const modalBody = document.getElementById('modal-body');
+
+    function openProjectModal(title, year, role, videoEmbedUrl) {
+      let mediaHtml = '';
+      if (videoEmbedUrl) {
+        mediaHtml = `
+          <div class="relative w-full aspect-video bg-black">
+            <iframe src="${videoEmbedUrl}" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          </div>`;
+      } else {
+        mediaHtml = `
+          <div class="relative w-full aspect-video bg-neutral-950 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <p class="text-sm text-white font-medium">Video embed slot ready</p>
+            <p class="text-xs text-muted mt-1">Paste your YouTube or Vimeo embed URL into openProjectModal() for ${title}</p>
+          </div>`;
+      }
+
+      modalBody.innerHTML = `
+        ${mediaHtml}
+        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-borderline">
+          <div>
+            <div class="text-[11px] text-muted">${year} &bull; ${role}</div>
+            <h3 class="text-lg sm:text-xl font-bold uppercase text-white mt-0.5">${title}</h3>
+          </div>
+          <a href="#contact" onclick="closeModal()" class="text-[11px] font-bold uppercase tracking-[0.04em] bg-white text-black px-4 py-2 rounded-[2px] hover:bg-neutral-200 transition-colors w-fit">
+            Book Similar
+          </a>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openImageModal(src, alt) {
+      modalBody.innerHTML = `
+        <div class="bg-black flex items-center justify-center p-2">
+          <img src="${src}" onerror="this.onerror=null; this.src='https://placehold.co/900x560/0d0d0d/666666?text=${encodeURIComponent(alt)}';" alt="${alt}" class="max-h-[82vh] w-auto object-contain rounded" />
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modalBody.innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click or Escape key
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</body>
+</html>
