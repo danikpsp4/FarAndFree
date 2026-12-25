@@ -94,6 +94,15 @@
       transform: scale(1.06);
     }
 
+    /* FEAR: чуть крупнее базовый масштаб + мягкий зум при наведении */
+    .fear-img {
+      transform: scale(1.12);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover .fear-img {
+      transform: scale(1.18);
+    }
+
     .faq-content {
       max-height: 0;
       overflow: hidden;
@@ -227,19 +236,19 @@
           </div>
         </button>
 
-        <!-- Project 2: FEAR (fitted so text/graphics inside the frame are never cropped) -->
+        <!-- Project 2: FEAR -->
         <button
           type="button"
           onclick="openProjectModal('FEAR', '2026', 'Dynamic Commercial Edit &amp; Sound Design', '')"
-          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-black border border-borderline text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
         >
           <img
             src="images/work-2.png"
             onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-2.png';"
             alt="FEAR project thumbnail"
-            class="w-full h-full object-contain p-2"
+            class="fear-img w-full h-full object-contain"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
             <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
             <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">FEAR</div>
