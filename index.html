@@ -158,7 +158,7 @@
     </div>
   </section>
 
-  <!-- ABOUT SECTION -->
+  <!-- ABOUT + SHOWREEL SECTION -->
   <section id="about" class="bg-black px-5 sm:px-8 md:px-10 pt-20 sm:pt-28 pb-16 sm:pb-24">
     <div class="max-w-[1440px] mx-auto">
       <div class="max-w-[820px] mx-auto text-center reveal">
@@ -167,7 +167,39 @@
         </p>
       </div>
 
-      <div class="mt-20 sm:mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 items-start justify-items-center text-center reveal">
+      <!-- Featured 16:9 Showreel Slot right beneath intro -->
+      <div class="mt-12 sm:mt-16 max-w-[1040px] mx-auto reveal">
+        <div class="flex items-center justify-between mb-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
+          <span>SHOWREEL 2026</span>
+          <span>16:9 • 4K</span>
+        </div>
+        <div id="showreel-container" class="relative w-full aspect-video rounded-lg overflow-hidden border border-borderline bg-surface">
+          <!-- When ready, replace the placeholder below with your YouTube/Vimeo <iframe> or <video src="videos/showreel.mp4" controls playsinline class="w-full h-full object-cover"></video> -->
+          <button
+            type="button"
+            onclick="openProjectModal('SHOWREEL 2026', '2026', 'Selected Videography &amp; Editing', '')"
+            class="group w-full h-full flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:bg-neutral-950 transition-colors"
+          >
+            <img
+              src="images/hero.jpg"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&q=80';"
+              alt="Showreel preview"
+              class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-[1.03] transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/50"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="mt-4 text-sm sm:text-base font-bold uppercase tracking-wide text-white">WATCH SHOWREEL</div>
+              <div class="mt-1 text-xs text-white/75">Drop your YouTube / Vimeo embed URL or MP4 into #showreel-container</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Column Stats Row -->
+      <div class="mt-16 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 items-start justify-items-center text-center reveal">
         <div>
           <div class="text-[clamp(1.5rem,2.3vw,2.2rem)] font-bold leading-tight tracking-[-0.02em] text-white whitespace-nowrap">16:9 &amp; 9:16</div>
           <div class="mt-1.5 text-xs sm:text-[13px] font-normal text-muted">YouTube &amp; Short-Form</div>
@@ -227,7 +259,7 @@
           </div>
         </button>
 
-        <!-- Project 2: FEAR (left edge anchored at slot edge with zoom) -->
+        <!-- Project 2: FEAR -->
         <button
           type="button"
           onclick="openProjectModal('FEAR', '2026', 'Dynamic Commercial Edit &amp; Sound Design', '')"
@@ -271,7 +303,7 @@
           </div>
         </button>
 
-        <!-- Project 4 (Peeking placeholder until work-4 is uploaded) -->
+        <!-- Project 4 -->
         <button
           type="button"
           onclick="openProjectModal('OUR JOURNEY', '2025', 'Documentary Short Film', '')"
@@ -354,7 +386,7 @@
     </div>
   </section>
 
-  <!-- REVIEWS SECTION (7 Upwork screenshots, uniform compact frames) -->
+  <!-- REVIEWS SECTION (uncropped, uniform containers) -->
   <section id="reviews" class="bg-black px-5 sm:px-8 md:px-10 py-16 sm:py-24">
     <div class="max-w-[1440px] mx-auto">
       <div class="mb-12 sm:mb-14 reveal">
@@ -364,27 +396,27 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 reveal">
-        <button type="button" onclick="openImageModal('images/review-1.png', 'Upwork Client Review 1')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-1.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-1.png';" alt="Upwork Client Review 1" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch reveal">
+        <button type="button" onclick="openImageModal('images/review-1.png', 'Upwork Client Review 1')" class="group relative flex items-center justify-center p-3 border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-1.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-1.png';" alt="Upwork Client Review 1" class="w-full h-auto max-h-[210px] object-contain group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-2.png', 'Upwork Client Review 2')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-2.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-2.png';" alt="Upwork Client Review 2" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-2.png', 'Upwork Client Review 2')" class="group relative flex items-center justify-center p-3 border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-2.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-2.png';" alt="Upwork Client Review 2" class="w-full h-auto max-h-[210px] object-contain group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-3.png', 'Upwork Client Review 3')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-3.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-3.png';" alt="Upwork Client Review 3" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-3.png', 'Upwork Client Review 3')" class="group relative flex items-center justify-center p-3 border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-3.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-3.png';" alt="Upwork Client Review 3" class="w-full h-auto max-h-[210px] object-contain group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-4.png', 'Upwork Client Review 4')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-4.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-4.png';" alt="Upwork Client Review 4" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-4.png', 'Upwork Client Review 4')" class="group relative flex items-center justify-center p-3 border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-4.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-4.png';" alt="Upwork Client Review 4" class="w-full h-auto max-h-[210px] object-contain group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-5.png', 'Upwork Client Review 5')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-5.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-5.png';" alt="Upwork Client Review 5" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-5.png', 'Upwork Client Review 5')" class="group relative flex items-center justify-center p-3 border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-5.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-5.png';" alt="Upwork Client Review 5" class="w-full h-auto max-h-[210px] object-contain group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-6.png', 'Upwork Client Review 6')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-6.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-6.png';" alt="Upwork Client Review 6" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-6.png', 'Upwork Client Review 6')" class="group relative flex items-center justify-center p-3 border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-6.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-6.png';" alt="Upwork Client Review 6" class="w-full h-auto max-h-[210px] object-contain group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-7.png', 'Upwork Client Review 7')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-7.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-7.png';" alt="Upwork Client Review 7" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-7.png', 'Upwork Client Review 7')" class="group relative flex items-center justify-center p-3 border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-7.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-7.png';" alt="Upwork Client Review 7" class="w-full h-auto max-h-[210px] object-contain group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
       </div>
     </div>
@@ -406,7 +438,7 @@
           </button>
           <div class="faq-content">
             <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
-              We start with a quick brief to align on your goals, style, and references. From there, I handle shooting or receive your footage, deliver the first cut within 24–72 hours for edits, refine based on your feedback, and export final files ready for publishing.
+              We start with a quick brief to align on your goals, style, and references. From there, I handle shooting or receive your footage and deliver the first cut within 24–72 hours, depending on my workload, urgency, and project scope. For smaller projects, a single round of revisions is often enough to wrap. Most standard edits include two revision rounds. For larger productions, once the visual direction and pacing are locked during the first edit, we move into iterative milestones with calls or check-ins until final delivery.
             </p>
           </div>
         </div>
@@ -418,7 +450,7 @@
           </button>
           <div class="faq-content">
             <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
-              I'm currently based in Da Nang, Vietnam, and regularly travel across Asia and Europe. If your shoot is in another city or country, reach out with dates and location—we can either coordinate travel or handle the post-production remotely.
+              I'm currently based in Da Nang, Vietnam, and regularly travel across Asia and Europe. If your shoot is in another city or country, reach out with dates and location - we can either coordinate travel or handle the post-production remotely.
             </p>
           </div>
         </div>
@@ -466,7 +498,7 @@
           </button>
           <div class="faq-content">
             <p class="pb-5 text-xs sm:text-sm text-muted leading-relaxed pr-6">
-              No worries—just tell me what you're trying to achieve (more views, better brand visuals, or a launch video) and share any raw material or references you have. I'll recommend the simplest, most effective setup for your budget.
+              No worries - just tell me what you're trying to achieve (more views, better brand visuals, or a launch video) and share any raw material or references you have. I'll recommend the simplest, most effective setup for your budget.
             </p>
           </div>
         </div>
