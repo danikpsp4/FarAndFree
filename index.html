@@ -227,7 +227,7 @@
           </div>
         </button>
 
-        <!-- Project 2: FEAR (shifted slightly right with zoom) -->
+        <!-- Project 2: FEAR (left edge anchored at slot edge with zoom) -->
         <button
           type="button"
           onclick="openProjectModal('FEAR', '2026', 'Dynamic Commercial Edit &amp; Sound Design', '')"
@@ -237,7 +237,7 @@
             src="images/work-2.png"
             onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-2.png';"
             alt="FEAR project thumbnail"
-            class="zoom-img w-full h-full object-cover object-[72%_50%]"
+            class="zoom-img w-full h-full object-cover object-left origin-left"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
@@ -252,7 +252,7 @@
         <!-- Project 3: THAILAND -->
         <button
           type="button"
-          onclick="openProjectModal('THAILAND', '2024', 'Brand Campaign &amp; Retouching', '')"
+          onclick="openProjectModal('THAILAND', '2026', 'Brand Campaign &amp; Retouching', '')"
           class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
         >
           <img
@@ -263,7 +263,7 @@
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
-            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2024</div>
+            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
             <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">THAILAND</div>
           </div>
           <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -354,7 +354,7 @@
     </div>
   </section>
 
-  <!-- REVIEWS SECTION (7 Upwork screenshots, uniform frames) -->
+  <!-- REVIEWS SECTION (7 Upwork screenshots, uniform compact frames) -->
   <section id="reviews" class="bg-black px-5 sm:px-8 md:px-10 py-16 sm:py-24">
     <div class="max-w-[1440px] mx-auto">
       <div class="mb-12 sm:mb-14 reveal">
@@ -365,26 +365,26 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 reveal">
-        <button type="button" onclick="openImageModal('images/review-1.png', 'Upwork Client Review 1')" class="group relative aspect-[16/10] border border-borderline rounded-lg overflow-hidden bg-black hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-1.png" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=review-1.png';" alt="Upwork Client Review 1" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-1.png', 'Upwork Client Review 1')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-1.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-1.png';" alt="Upwork Client Review 1" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-2.png', 'Upwork Client Review 2')" class="group relative aspect-[16/10] border border-borderline rounded-lg overflow-hidden bg-black hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-2.png" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=review-2.png';" alt="Upwork Client Review 2" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-2.png', 'Upwork Client Review 2')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-2.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-2.png';" alt="Upwork Client Review 2" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-3.png', 'Upwork Client Review 3')" class="group relative aspect-[16/10] border border-borderline rounded-lg overflow-hidden bg-black hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-3.png" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=review-3.png';" alt="Upwork Client Review 3" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-3.png', 'Upwork Client Review 3')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-3.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-3.png';" alt="Upwork Client Review 3" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-4.png', 'Upwork Client Review 4')" class="group relative aspect-[16/10] border border-borderline rounded-lg overflow-hidden bg-black hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-4.png" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=review-4.png';" alt="Upwork Client Review 4" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-4.png', 'Upwork Client Review 4')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-4.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-4.png';" alt="Upwork Client Review 4" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-5.png', 'Upwork Client Review 5')" class="group relative aspect-[16/10] border border-borderline rounded-lg overflow-hidden bg-black hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-5.png" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=review-5.png';" alt="Upwork Client Review 5" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-5.png', 'Upwork Client Review 5')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-5.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-5.png';" alt="Upwork Client Review 5" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-6.png', 'Upwork Client Review 6')" class="group relative aspect-[16/10] border border-borderline rounded-lg overflow-hidden bg-black hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-6.png" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=review-6.png';" alt="Upwork Client Review 6" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-6.png', 'Upwork Client Review 6')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-6.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-6.png';" alt="Upwork Client Review 6" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
-        <button type="button" onclick="openImageModal('images/review-7.png', 'Upwork Client Review 7')" class="group relative aspect-[16/10] border border-borderline rounded-lg overflow-hidden bg-black hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-7.png" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0d0d0d/666666?text=review-7.png';" alt="Upwork Client Review 7" class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300" />
+        <button type="button" onclick="openImageModal('images/review-7.png', 'Upwork Client Review 7')" class="group relative h-[155px] sm:h-[165px] border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
+          <img src="images/review-7.png" onerror="this.onerror=null; this.src='https://placehold.co/640x200/0d0d0d/666666?text=review-7.png';" alt="Upwork Client Review 7" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300" />
         </button>
       </div>
     </div>
