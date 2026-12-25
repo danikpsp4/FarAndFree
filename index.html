@@ -6,6 +6,15 @@
   <title>FAR &amp; FREE — Videographer &amp; Video Editor | Daniels Klaperis</title>
   <meta name="description" content="F&F isn't about just traveling stories, it's about quality and satisfied clients. Portfolio of Daniels Klaperis — Videographer & Editor." />
 
+  <!-- Open Graph / Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FAR &amp; FREE — Videographer &amp; Video Editor" />
+  <meta property="og:description" content="F&F isn't about just traveling stories, it's about quality and satisfied clients." />
+  <meta property="og:image" content="images/hero.jpg" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000000'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='24' font-weight='700'%3EF%26F%3C/text%3E%3C/svg%3E" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -35,11 +44,15 @@
   <style>
     * { box-sizing: border-box; }
 
+    html {
+      touch-action: pan-y;
+    }
+
     body {
       background-color: #000000;
       color: #ffffff;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -85,7 +98,13 @@
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+    }
 
     .work-card img.zoom-img {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -118,11 +137,11 @@
   </div>
 
   <!-- HEADER -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 md:px-10 py-5 flex items-center justify-between bg-gradient-to-b from-black/75 via-black/30 to-transparent pointer-events-auto">
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 md:px-10 py-4 sm:py-5 flex items-center justify-between bg-gradient-to-b from-black/75 via-black/30 to-transparent">
     <a href="#home" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">
       HOME
     </a>
-    <nav class="flex items-center gap-5 sm:gap-7">
+    <nav class="flex items-center gap-4 sm:gap-7">
       <a href="#work" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">WORK</a>
       <a href="#about" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">ABOUT</a>
       <a href="#contact" class="text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-white hover:opacity-70 transition-opacity">CONTACT</a>
@@ -130,7 +149,7 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section id="home" class="relative w-full h-screen min-h-[600px] flex flex-col justify-between overflow-hidden">
+  <section id="home" class="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden">
     <img
       src="images/hero.jpg"
       onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=2000&q=80';"
@@ -165,6 +184,7 @@
       src="images/about-bg.jpg"
       onerror="this.onerror=null; this.src='images/hero.jpg';"
       alt="About background"
+      loading="lazy"
       class="absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none"
     />
     <div class="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black via-black/75 to-transparent pointer-events-none"></div>
@@ -178,7 +198,7 @@
         </p>
       </div>
 
-      <!-- Featured 16:9 Showreel Slot right beneath intro -->
+      <!-- Featured 16:9 Showreel Facade (loads player only on click) -->
       <div class="mt-12 sm:mt-16 max-w-[1040px] mx-auto reveal">
         <div class="flex items-center justify-between mb-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
           <span>SHOWREEL 2026</span>
@@ -187,13 +207,15 @@
         <div id="showreel-container" class="relative w-full aspect-video rounded-lg overflow-hidden border border-borderline bg-surface">
           <button
             type="button"
-            onclick="openProjectModal('SHOWREEL 2026', '2026', 'Selected Videography &amp; Editing', '')"
+            data-track="showreel_play"
+            onclick="mountShowreel('https://www.youtube-nocookie.com/embed/p0kmSiFqw_M?autoplay=1')"
             class="group w-full h-full flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:bg-neutral-950 transition-colors"
           >
             <img
               src="images/hero.jpg"
               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&q=80';"
               alt="Showreel preview"
+              loading="lazy"
               class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-[1.03] transition-transform duration-500"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/50"></div>
@@ -202,7 +224,7 @@
                 <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
               <div class="mt-4 text-sm sm:text-base font-bold uppercase tracking-wide text-white">WATCH SHOWREEL</div>
-              <div class="mt-1 text-xs text-white/75">Drop your YouTube / Vimeo embed URL or MP4 into #showreel-container</div>
+              <div class="mt-1 text-xs text-white/75">Click to load player</div>
             </div>
           </button>
         </div>
@@ -244,97 +266,125 @@
       </div>
     </div>
 
-    <div class="pl-5 sm:pl-8 md:pl-10 overflow-x-auto no-scrollbar reveal">
-      <div class="flex gap-4 sm:gap-5 pr-5 sm:pr-8 md:pr-10 w-max items-stretch">
+    <div class="relative reveal">
+      <!-- Desktop scroll arrows -->
+      <button
+        type="button"
+        onclick="scrollWorks(-1)"
+        aria-label="Scroll works left"
+        class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-black/80 border border-white/25 text-white hover:bg-white hover:text-black transition-colors absolute left-5 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button
+        type="button"
+        onclick="scrollWorks(1)"
+        aria-label="Scroll works right"
+        class="hidden md:flex items-center justify-center w-11 h-11 rounded-full bg-black/80 border border-white/25 text-white hover:bg-white hover:text-black transition-colors absolute right-5 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+      </button>
 
-        <!-- Project 1: PHILIPPINES -->
-        <button
-          type="button"
-          onclick="openProjectModal('PHILIPPINES', '2026', 'Travel Storytelling &amp; Color Grading', 'https://www.youtube-nocookie.com/embed/p0kmSiFqw_M')"
-          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
-        >
-          <img
-            src="images/work-1.jpg"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-1.jpg';"
-            alt="PHILIPPINES project thumbnail"
-            class="zoom-img w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
-            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
-            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">PHILIPPINES</div>
-          </div>
-          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </button>
+      <div id="works-track" class="pl-5 sm:pl-8 md:pl-10 overflow-x-auto no-scrollbar scroll-smooth">
+        <div class="flex gap-4 sm:gap-5 pr-5 sm:pr-8 md:pr-10 w-max items-stretch">
 
-        <!-- Project 2: FEAR -->
-        <button
-          type="button"
-          onclick="openProjectModal('FEAR', '2026', 'Dynamic Commercial Edit &amp; Sound Design', 'https://www.youtube-nocookie.com/embed/wIn5mtDgxVI')"
-          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
-        >
-          <img
-            src="images/work-2.png"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-2.png';"
-            alt="FEAR project thumbnail"
-            class="zoom-img w-full h-full object-cover object-left origin-left"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
-            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
-            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">FEAR</div>
-          </div>
-          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </button>
+          <!-- Project 1: PHILIPPINES -->
+          <button
+            type="button"
+            data-track="work_philippines"
+            onclick="openProjectModal('PHILIPPINES', '2026', 'Travel Storytelling &amp; Color Grading', 'https://www.youtube-nocookie.com/embed/p0kmSiFqw_M')"
+            class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+          >
+            <img
+              src="images/work-1.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-1.jpg';"
+              alt="PHILIPPINES project thumbnail"
+              loading="lazy"
+              class="zoom-img w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+              <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
+              <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">PHILIPPINES</div>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </button>
 
-        <!-- Project 3: THAILAND -->
-        <button
-          type="button"
-          onclick="openProjectModal('THAILAND', '2026', 'Brand Campaign &amp; Retouching', 'https://www.youtube-nocookie.com/embed/E_xshg8seDA')"
-          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
-        >
-          <img
-            src="images/work-3.jpg"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-3.jpg';"
-            alt="THAILAND project thumbnail"
-            class="zoom-img w-full h-full object-cover object-top"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
-            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
-            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">THAILAND</div>
-          </div>
-          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </button>
+          <!-- Project 2: FEAR -->
+          <button
+            type="button"
+            data-track="work_fear"
+            onclick="openProjectModal('FEAR', '2026', 'Dynamic Commercial Edit &amp; Sound Design', 'https://www.youtube-nocookie.com/embed/wIn5mtDgxVI')"
+            class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+          >
+            <img
+              src="images/work-2.png"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-2.png';"
+              alt="FEAR project thumbnail"
+              loading="lazy"
+              class="zoom-img w-full h-full object-cover object-left origin-left"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+              <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
+              <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">FEAR</div>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </button>
 
-        <!-- Project 4: CHINA -->
-        <button
-          type="button"
-          onclick="openProjectModal('CHINA', '2026', 'Documentary Short Film', 'https://www.youtube-nocookie.com/embed/d28XrNTgym8')"
-          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
-        >
-          <img
-            src="images/work-4.jpg"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-4.jpg';"
-            alt="CHINA project thumbnail"
-            class="zoom-img w-full h-full object-cover object-right origin-right"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-          <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
-            <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
-            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">CHINA</div>
-          </div>
-          <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </button>
+          <!-- Project 3: THAILAND -->
+          <button
+            type="button"
+            data-track="work_thailand"
+            onclick="openProjectModal('THAILAND', '2026', 'Brand Campaign &amp; Retouching', 'https://www.youtube-nocookie.com/embed/E_xshg8seDA')"
+            class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+          >
+            <img
+              src="images/work-3.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-3.jpg';"
+              alt="THAILAND project thumbnail"
+              loading="lazy"
+              class="zoom-img w-full h-full object-cover object-top"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+              <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
+              <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">THAILAND</div>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </button>
 
+          <!-- Project 4: CHINA -->
+          <button
+            type="button"
+            data-track="work_china"
+            onclick="openProjectModal('CHINA', '2026', 'Documentary Short Film', 'https://www.youtube-nocookie.com/embed/d28XrNTgym8')"
+            class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+          >
+            <img
+              src="images/work-4.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-4.jpg';"
+              alt="CHINA project thumbnail"
+              loading="lazy"
+              class="zoom-img w-full h-full object-cover object-right origin-right"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
+              <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
+              <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">CHINA</div>
+            </div>
+            <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </button>
+
+        </div>
       </div>
     </div>
   </section>
@@ -396,7 +446,7 @@
     </div>
   </section>
 
-  <!-- REVIEWS SECTION (full uncropped screenshots, 7th centered) -->
+  <!-- REVIEWS SECTION -->
   <section id="reviews" class="bg-black px-5 sm:px-8 md:px-10 py-16 sm:py-24">
     <div class="max-w-[1440px] mx-auto">
       <div class="mb-12 sm:mb-14 reveal">
@@ -408,31 +458,31 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-center reveal">
         <button type="button" onclick="openImageModal('images/review-1.png', 'Upwork Client Review 1')" class="group border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-1.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-1.png';" alt="Upwork Client Review 1" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src="images/review-1.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-1.png';" alt="Upwork Client Review 1" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
         </button>
 
         <button type="button" onclick="openImageModal('images/review-2.png', 'Upwork Client Review 2')" class="group border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer lg:scale-[1.04]">
-          <img src="images/review-2.png" onerror="this.onerror=null; this.src='https://placehold.co/640x260/0d0d0d/666666?text=review-2.png';" alt="Upwork Client Review 2" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src="images/review-2.png" onerror="this.onerror=null; this.src='https://placehold.co/640x260/0d0d0d/666666?text=review-2.png';" alt="Upwork Client Review 2" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
         </button>
 
         <button type="button" onclick="openImageModal('images/review-3.png', 'Upwork Client Review 3')" class="group border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-3.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-3.png';" alt="Upwork Client Review 3" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src="images/review-3.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-3.png';" alt="Upwork Client Review 3" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
         </button>
 
         <button type="button" onclick="openImageModal('images/review-4.png', 'Upwork Client Review 4')" class="group border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-4.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-4.png';" alt="Upwork Client Review 4" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src="images/review-4.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-4.png';" alt="Upwork Client Review 4" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
         </button>
 
         <button type="button" onclick="openImageModal('images/review-5.png', 'Upwork Client Review 5')" class="group border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-5.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-5.png';" alt="Upwork Client Review 5" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src="images/review-5.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-5.png';" alt="Upwork Client Review 5" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
         </button>
 
         <button type="button" onclick="openImageModal('images/review-6.png', 'Upwork Client Review 6')" class="group border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer">
-          <img src="images/review-6.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-6.png';" alt="Upwork Client Review 6" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src="images/review-6.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-6.png';" alt="Upwork Client Review 6" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
         </button>
 
         <button type="button" onclick="openImageModal('images/review-7.png', 'Upwork Client Review 7')" class="group border border-borderline rounded-lg overflow-hidden bg-surface hover:border-white/30 transition-all text-left cursor-pointer lg:col-start-2">
-          <img src="images/review-7.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-7.png';" alt="Upwork Client Review 7" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
+          <img src="images/review-7.png" onerror="this.onerror=null; this.src='https://placehold.co/640x220/0d0d0d/666666?text=review-7.png';" alt="Upwork Client Review 7" loading="lazy" class="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-300" />
         </button>
       </div>
     </div>
@@ -531,15 +581,25 @@
         <div class="mt-6 flex flex-wrap gap-3">
           <button
             type="button"
-            onclick="openContactModal()"
+            data-track="copy_email"
+            onclick="copyEmail('danikpsp4@gmail.com')"
             class="inline-flex items-center justify-center bg-white text-black text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors cursor-pointer"
           >
-            EMAIL ME
+            COPY EMAIL
+          </button>
+          <button
+            type="button"
+            data-track="open_form"
+            onclick="openContactModal()"
+            class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors cursor-pointer"
+          >
+            LEAVE A REQUEST
           </button>
           <a
             href="https://www.upwork.com/freelancers/~0177160cd4b4331085?mp_source=share"
             target="_blank"
             rel="noopener noreferrer"
+            data-track="upwork_click"
             class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
           >
             UPWORK
@@ -548,6 +608,7 @@
             href="https://t.me/danikpsp4"
             target="_blank"
             rel="noopener noreferrer"
+            data-track="telegram_click"
             class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
           >
             TELEGRAM
@@ -556,6 +617,7 @@
             href="https://www.instagram.com/farandfreedk?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw=="
             target="_blank"
             rel="noopener noreferrer"
+            data-track="instagram_click"
             class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
           >
             INSTAGRAM
@@ -569,6 +631,11 @@
     </div>
   </footer>
 
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[120] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-white text-black text-xs font-bold uppercase tracking-[0.06em] px-4 py-2.5 rounded-[2px] shadow-xl">
+    Copied
+  </div>
+
   <!-- LIGHTBOX / CONTACT MODAL -->
   <div id="lightbox-modal" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
     <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 sm:top-7 sm:right-7 text-white/70 hover:text-white transition-colors p-2 cursor-pointer">
@@ -578,6 +645,52 @@
   </div>
 
   <script>
+    function trackEvent(name) {
+      if (typeof window.plausible === 'function') window.plausible(name);
+      if (typeof window.gtag === 'function') window.gtag('event', name);
+    }
+
+    document.addEventListener('click', (e) => {
+      const tracked = e.target.closest('[data-track]');
+      if (tracked) trackEvent(tracked.getAttribute('data-track'));
+    });
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 1800);
+    }
+
+    async function copyEmail(email) {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = email;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      showToast('Copied');
+    }
+
+    function mountShowreel(embedUrl) {
+      const box = document.getElementById('showreel-container');
+      box.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    function scrollWorks(dir) {
+      const track = document.getElementById('works-track');
+      if (!track) return;
+      const step = Math.max(320, Math.round(track.clientWidth * 0.65));
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
     window.addEventListener('load', () => {
       const preloader = document.getElementById('preloader');
       setTimeout(() => preloader.classList.add('preloader-done'), 1200);
@@ -645,13 +758,7 @@
     function openProjectModal(title, year, role, videoEmbedUrl) {
       const mediaHtml = videoEmbedUrl
         ? `<div class="relative w-full aspect-video bg-black"><iframe src="${videoEmbedUrl}" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`
-        : `<div class="relative w-full aspect-video bg-neutral-950 flex flex-col items-center justify-center p-6 text-center">
-             <div class="w-14 h-14 rounded-full border border-white/20 flex items-center justify-center mb-4">
-               <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-             </div>
-             <p class="text-sm text-white font-medium">Video embed slot ready</p>
-             <p class="text-xs text-muted mt-1">Paste your YouTube or Vimeo embed URL into openProjectModal() for ${title}</p>
-           </div>`;
+        : '';
 
       modalBody.innerHTML = `
         ${mediaHtml}
