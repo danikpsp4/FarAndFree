@@ -87,10 +87,10 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .work-card img {
+    .work-card img.zoom-img {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .work-card:hover img {
+    .work-card:hover img.zoom-img {
       transform: scale(1.06);
     }
 
@@ -203,68 +203,68 @@
     </div>
 
     <div class="pl-5 sm:pl-8 md:pl-10 overflow-x-auto no-scrollbar reveal">
-      <div class="flex gap-4 sm:gap-5 pr-5 sm:pr-8 md:pr-10 w-max">
+      <div class="flex gap-4 sm:gap-5 pr-5 sm:pr-8 md:pr-10 w-max items-stretch">
 
-        <!-- Project 1 -->
+        <!-- Project 1: PHILIPPINES -->
         <button
           type="button"
-          onclick="openProjectModal('ASTRAL ORA', '2026', 'Travel Storytelling &amp; Color Grading', '')"
+          onclick="openProjectModal('PHILIPPINES', '2026', 'Travel Storytelling &amp; Color Grading', '')"
           class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
         >
           <img
-            src="images/work-1.png"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-1.png';"
-            alt="ASTRAL ORA project thumbnail"
-            class="w-full h-full object-cover"
+            src="images/work-1.jpg"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-1.jpg';"
+            alt="PHILIPPINES project thumbnail"
+            class="zoom-img w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
             <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
-            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">ASTRAL ORA</div>
+            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">PHILIPPINES</div>
           </div>
           <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
             <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </div>
         </button>
 
-        <!-- Project 2 -->
+        <!-- Project 2: FEAR (fitted so text/graphics inside the frame are never cropped) -->
         <button
           type="button"
-          onclick="openProjectModal('BLAZE MOTORS', '2026', 'Dynamic Commercial Edit &amp; Sound Design', '')"
-          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
+          onclick="openProjectModal('FEAR', '2026', 'Dynamic Commercial Edit &amp; Sound Design', '')"
+          class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-black border border-borderline text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
         >
           <img
             src="images/work-2.png"
             onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-2.png';"
-            alt="BLAZE MOTORS project thumbnail"
-            class="w-full h-full object-cover"
+            alt="FEAR project thumbnail"
+            class="w-full h-full object-contain p-2"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
             <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
-            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">BLAZE MOTORS</div>
+            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">FEAR</div>
           </div>
           <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
             <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </div>
         </button>
 
-        <!-- Project 3 -->
+        <!-- Project 3: THAILAND -->
         <button
           type="button"
-          onclick="openProjectModal('COVE WEAR', '2024', 'Brand Campaign &amp; Retouching', '')"
+          onclick="openProjectModal('THAILAND', '2024', 'Brand Campaign &amp; Retouching', '')"
           class="work-card group relative w-[82vw] sm:w-[46vw] lg:w-[31vw] max-w-[520px] aspect-[16/10] rounded-md overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-white/40 flex-shrink-0 cursor-pointer"
         >
           <img
             src="images/work-3.jpg"
             onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-3.jpg';"
-            alt="COVE WEAR project thumbnail"
-            class="w-full h-full object-cover object-top"
+            alt="THAILAND project thumbnail"
+            class="zoom-img w-full h-full object-cover object-top"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
             <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2024</div>
-            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">COVE WEAR</div>
+            <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">THAILAND</div>
           </div>
           <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
             <svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -281,7 +281,7 @@
             src="images/work-4.jpg"
             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80';"
             alt="OUR JOURNEY project thumbnail"
-            class="w-full h-full object-cover"
+            class="zoom-img w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
@@ -483,7 +483,7 @@
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="mailto:hello@farandfree.com" class="inline-flex items-center justify-center bg-white text-black text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors">EMAIL ME</a>
           <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors">UPWORK</a>
-          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors">INSTAGRAM</a>
+          <a href="https://www.instagram.com/farandfreedk?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors">INSTAGRAM</a>
         </div>
       </div>
       <div class="text-[11px] text-muted uppercase tracking-[0.04em] md:text-right">
