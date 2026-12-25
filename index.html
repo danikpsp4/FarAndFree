@@ -94,15 +94,6 @@
       transform: scale(1.06);
     }
 
-    /* FEAR: чуть крупнее базовый масштаб + мягкий зум при наведении */
-    .fear-img {
-      transform: scale(1.12);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .work-card:hover .fear-img {
-      transform: scale(1.18);
-    }
-
     .faq-content {
       max-height: 0;
       overflow: hidden;
@@ -236,7 +227,7 @@
           </div>
         </button>
 
-        <!-- Project 2: FEAR -->
+        <!-- Project 2: FEAR (shifted slightly right with zoom) -->
         <button
           type="button"
           onclick="openProjectModal('FEAR', '2026', 'Dynamic Commercial Edit &amp; Sound Design', '')"
@@ -246,9 +237,9 @@
             src="images/work-2.png"
             onerror="this.onerror=null; this.src='https://placehold.co/800x500/181818/666666?text=work-2.png';"
             alt="FEAR project thumbnail"
-            class="fear-img w-full h-full object-contain"
+            class="zoom-img w-full h-full object-cover object-[72%_50%]"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
           <div class="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
             <div class="text-[10px] sm:text-[11px] text-white/75 font-medium">2026</div>
             <div class="text-lg sm:text-xl md:text-[22px] font-bold tracking-[-0.01em] uppercase text-white">FEAR</div>
@@ -490,9 +481,37 @@
         <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">GET IN TOUCH</div>
         <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] uppercase text-white leading-none">LET'S WORK TOGETHER</h2>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="mailto:hello@farandfree.com" class="inline-flex items-center justify-center bg-white text-black text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors">EMAIL ME</a>
-          <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors">UPWORK</a>
-          <a href="https://www.instagram.com/farandfreedk?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors">INSTAGRAM</a>
+          <button
+            type="button"
+            onclick="openContactModal()"
+            class="inline-flex items-center justify-center bg-white text-black text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors cursor-pointer"
+          >
+            EMAIL ME
+          </button>
+          <a
+            href="https://www.upwork.com/freelancers/~0177160cd4b4331085?mp_source=share"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
+          >
+            UPWORK
+          </a>
+          <a
+            href="https://t.me/danikpsp4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
+          >
+            TELEGRAM
+          </a>
+          <a
+            href="https://www.instagram.com/farandfreedk?utm_source=ig_web_button_share_sheet&amp;bqrl=ZDNlZDc0MzIxNw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-borderline text-white text-[11px] sm:text-xs font-bold tracking-[0.04em] uppercase px-6 py-3 rounded-[2px] hover:border-white transition-colors"
+          >
+            INSTAGRAM
+          </a>
         </div>
       </div>
       <div class="text-[11px] text-muted uppercase tracking-[0.04em] md:text-right">
@@ -502,7 +521,7 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX MODAL -->
+  <!-- LIGHTBOX / CONTACT MODAL -->
   <div id="lightbox-modal" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
     <button type="button" onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 sm:top-7 sm:right-7 text-white/70 hover:text-white transition-colors p-2 cursor-pointer">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -608,6 +627,96 @@
       `;
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+    }
+
+    function openContactModal() {
+      modalBody.innerHTML = `
+        <div class="p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div>
+              <div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">DIRECT INQUIRY</div>
+              <h3 class="text-2xl font-bold uppercase text-white mt-1">LEAVE A REQUEST</h3>
+            </div>
+            <button type="button" onclick="closeModal()" class="text-muted hover:text-white text-xs uppercase tracking-wider cursor-pointer">CLOSE</button>
+          </div>
+
+          <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-4">
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted mb-1.5">Your Name</label>
+              <input type="text" name="name" required placeholder="Alex" class="w-full bg-black border border-borderline rounded-[2px] px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-channel" class="block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted mb-1.5">Preferred Reply Channel</label>
+                <select id="contact-channel" name="channel" class="w-full bg-black border border-borderline rounded-[2px] px-4 py-3 text-sm text-white focus:outline-none focus:border-white cursor-pointer">
+                  <option value="Email">Email</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                </select>
+              </div>
+              <div>
+                <label id="contact-value-label" for="contact-value" class="block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted mb-1.5">Your Email</label>
+                <input id="contact-value" type="email" name="contact" required placeholder="alex@company.com" class="w-full bg-black border border-borderline rounded-[2px] px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-[0.04em] text-muted mb-1.5">Message</label>
+              <textarea name="message" rows="4" required placeholder="Project details, deadlines, references..." class="w-full bg-black border border-borderline rounded-[2px] px-4 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-white"></textarea>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-4">
+              <span id="contact-status" class="text-xs text-muted"></span>
+              <button type="submit" class="bg-white text-black text-xs font-bold uppercase tracking-[0.04em] px-6 py-3 rounded-[2px] hover:bg-neutral-200 transition-colors cursor-pointer">
+                SEND REQUEST
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      const channelSelect = document.getElementById('contact-channel');
+      const valueInput = document.getElementById('contact-value');
+      const valueLabel = document.getElementById('contact-value-label');
+
+      function syncChannelField() {
+        const ch = channelSelect.value;
+        if (ch === 'WhatsApp') {
+          valueLabel.textContent = 'Your WhatsApp (Phone)';
+          valueInput.type = 'tel';
+          valueInput.placeholder = '+1 555 000 0000';
+        } else {
+          valueLabel.textContent = 'Your Email';
+          valueInput.type = 'email';
+          valueInput.placeholder = 'alex@company.com';
+        }
+      }
+      channelSelect.addEventListener('change', syncChannelField);
+
+      const form = document.getElementById('contact-form');
+      const statusEl = document.getElementById('contact-status');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusEl.textContent = 'Sending...';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            form.reset();
+            syncChannelField();
+            statusEl.textContent = 'Sent. I will reach out soon.';
+          } else {
+            statusEl.textContent = 'Check Formspree ID or try again.';
+          }
+        } catch {
+          statusEl.textContent = 'Network error. Try again.';
+        }
+      });
     }
 
     function closeModal() {
