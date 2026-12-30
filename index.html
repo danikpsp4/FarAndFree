@@ -210,22 +210,19 @@
             type="button"
             data-track="showreel_play"
             onclick="mountShowreel('https://www.youtube-nocookie.com/embed/3EBcPuYZLBw?autoplay=1&rel=0')"
-            class="group w-full h-full flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:bg-neutral-950 transition-colors"
+            aria-label="Watch Showreel 2027"
+            class="group w-full h-full flex items-center justify-center p-6 text-center cursor-pointer hover:bg-neutral-950 transition-colors"
           >
             <img
               src="https://i.ytimg.com/vi/3EBcPuYZLBw/maxresdefault.jpg"
               onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'https://i.ytimg.com/vi/3EBcPuYZLBw/sddefault.jpg'; } else if (this.dataset.fb === '1') { this.dataset.fb = '2'; this.src = 'images/showreel-poster.jpg'; } else { this.onerror = null; this.src = 'images/hero.jpg'; }"
               alt="Showreel 2027 preview"
               loading="lazy"
-              class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-[1.03] transition-transform duration-500"
+              class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-[1.03] transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/35"></div>
-            <div class="relative z-10 flex flex-col items-center">
-              <div class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </div>
-              <div class="mt-4 text-sm sm:text-base font-bold uppercase tracking-wide text-white">WATCH SHOWREEL</div>
-              <div class="mt-1 text-xs text-white/75">Click to load player</div>
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors"></div>
+            <div class="relative z-10 w-16 h-16 rounded-full bg-white text-black flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </button>
         </div>
