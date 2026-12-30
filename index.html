@@ -160,14 +160,16 @@
     <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black via-black/80 to-transparent pointer-events-none"></div>
     <div class="relative z-10 h-16"></div>
 
-    <div class="relative z-10 px-5 text-center w-fit max-w-full mx-auto">
-      <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-[78px] font-bold tracking-[-0.03em] leading-none uppercase text-white">
-        FAR &amp; FREE
-      </h1>
-      <p class="mt-3 sm:mt-4 text-[12px] sm:text-[21px] md:text-[27px] lg:text-[31px] font-bold uppercase tracking-[-0.02em] leading-[1.08] text-white/90">
-        F&amp;F isn't about just traveling stories,<br />
-        it's about quality and satisfied clients.
-      </p>
+    <div class="relative z-10 px-5 text-center mx-auto">
+      <div class="inline-block">
+        <h1 id="hero-title" class="text-4xl sm:text-6xl md:text-7xl lg:text-[78px] font-bold tracking-[-0.03em] leading-none uppercase text-white whitespace-nowrap">
+          FAR &amp; FREE
+        </h1>
+        <p id="hero-subtitle" class="mt-3 sm:mt-4 font-medium uppercase tracking-[0.04em] leading-[1.35] text-white/90 max-w-full" style="font-size: clamp(10px, 1.45vw, 15px);">
+          F&amp;F isn't about just traveling stories,<br />
+          it's about quality and satisfied clients.
+        </p>
+      </div>
     </div>
 
     <div class="relative z-10 w-full px-5 sm:px-8 md:px-10 pb-5 sm:pb-6 grid grid-cols-2 md:grid-cols-4 gap-3 text-[10px] sm:text-[11px] font-semibold tracking-[0.04em] uppercase text-white/90">
@@ -201,8 +203,7 @@
       <!-- Featured 16:9 Showreel Facade (loads player only on click) -->
       <div class="mt-10 sm:mt-16 max-w-[1040px] mx-auto reveal">
         <div class="flex items-center justify-between mb-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
-          <span>SHOWREEL 2026</span>
-          <span>16:9 • 4K</span>
+          <span>SHOWREEL 2027</span>
         </div>
         <div id="showreel-container" class="relative w-full aspect-video rounded-lg overflow-hidden border border-borderline bg-surface">
           <button
@@ -212,13 +213,13 @@
             class="group w-full h-full flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:bg-neutral-950 transition-colors"
           >
             <img
-              src="images/hero.jpg"
-              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&q=80';"
-              alt="Showreel preview"
+              src="https://i.ytimg.com/vi/3EBcPuYZLBw/hqdefault.jpg"
+              onerror="this.onerror=null; this.src='images/hero.jpg';"
+              alt="Showreel 2027 preview"
               loading="lazy"
-              class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-[1.03] transition-transform duration-500"
+              class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-[1.03] transition-transform duration-500"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/35"></div>
             <div class="relative z-10 flex flex-col items-center">
               <div class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
                 <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -881,6 +882,16 @@
 
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+    function syncHeroSubtitleWidth() {
+      const title = document.getElementById('hero-title');
+      const sub = document.getElementById('hero-subtitle');
+      if (!title || !sub) return;
+      sub.style.width = title.offsetWidth + 'px';
+    }
+    window.addEventListener('load', syncHeroSubtitleWidth);
+    window.addEventListener('resize', syncHeroSubtitleWidth);
+    syncHeroSubtitleWidth();
   </script>
 </body>
 </html>
